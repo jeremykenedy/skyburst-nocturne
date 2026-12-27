@@ -1,6 +1,14 @@
 # Device verification
 
-## Emulator validation
+## Version 1.1.0
+
+The signed build uses Android SDK 36 and the existing project certificate. Host tests cover the six shell families, repeated launches, finite motion, ember and smoke expiry, secondary crackles, frame rate independent stepping, invalid time handling and preference validation. All 24 installer tests pass. Privacy, documentation and style checks pass through `bash test.sh`. Android Lint reports zero errors and four warnings about target API, launcher banner sizing, the enum settings provider and backup metadata.
+
+On Google TV API 34, the build installed as version 1.1.0 code 2. The settings page opened. Provider queries returned all 19 schema and value rows. The preview opened and rendered the GL shaders successfully. Native captures showed continuous curved spark trails, overlapping shells, illuminated smoke and lake reflections. Two captures differed with normalized RMSE 0.134575. The final packaged DEX matches the native tested DEX. See the [current screenshots](SCREENSHOTS.md).
+
+Physical TV performance and long running thermal behavior have not been measured. Upgrade preservation on an existing TV, direct DreamService idle/wake behavior and every combination of the 19 controls remain unverified. Host tests and native preview captures establish only the behaviors described above. No physical TV was used for this candidate.
+
+## Version 1.0.0 emulator validation
 
 The signed release candidate was installed on a Google TV emulator (`sdk_google_atv64_amati_arm64`, Android 14, API 34, 1920 x 1080). The Settings activity opened and displayed all controls. Queries to `content://com.jeremykenedy.skyburstnocturne.settings/schema` and `/settings` returned the documented seven settings and their defaults. The Preview activity rendered the full-screen fireworks scene without text or overlays. Two captures three seconds apart differed in 22,462 pixels, confirming continuous animation.
 

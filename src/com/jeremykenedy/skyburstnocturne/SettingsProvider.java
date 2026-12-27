@@ -59,6 +59,9 @@ public final class SettingsProvider extends ContentProvider {
         cursor.addRow(new Object[] {"palette", "Color palette", "choice", "aurora", "aurora|ember|tropical|random", true});
         cursor.addRow(new Object[] {"brightness", "Scene brightness", "choice", "dusk", "night|dusk|bright|random", true});
         cursor.addRow(new Object[] {"randomize_all", "Randomize all settings each start", "boolean", "false", "true|false", false});
+        for (String[] row : FireworksSettings.EXTRA) {
+            cursor.addRow(new Object[] {row[0], row[1], "choice", row[2], row[3] + "|random", true});
+        }
         return cursor;
     }
 
@@ -72,6 +75,9 @@ public final class SettingsProvider extends ContentProvider {
         cursor.addRow(new Object[] {"palette", preferences.getString("palette", "aurora")});
         cursor.addRow(new Object[] {"brightness", preferences.getString("brightness", "dusk")});
         cursor.addRow(new Object[] {"randomize_all", Boolean.toString(preferences.getBoolean("randomize_all", false))});
+        for (String[] row : FireworksSettings.EXTRA) {
+            cursor.addRow(new Object[] {row[0], preferences.getString(row[0], row[2])});
+        }
         return cursor;
     }
 

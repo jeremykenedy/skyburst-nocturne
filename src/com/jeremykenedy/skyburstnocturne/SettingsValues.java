@@ -13,7 +13,7 @@ public final class SettingsValues {
         if ("palette".equals(key)) return oneOf(value, "aurora", "ember", "tropical", "random");
         if ("brightness".equals(key)) return oneOf(value, "night", "dusk", "bright", "random");
         if ("randomize_all".equals(key)) return oneOf(value, "true", "false");
-        return false;
+        return FireworksSettings.supports(key, value);
     }
 
     private static boolean oneOf(String value, String... allowed) {

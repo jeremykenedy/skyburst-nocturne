@@ -41,17 +41,17 @@ The app requests no network permission and makes no network requests. It contain
 
 ## Features
 
-- Continuously animated firework trails over a layered deep-space starfield.
-- Quiet, steady, and festival launch rates, with fine, natural, and grand burst sizes.
-- Sparse through packed star density, three palettes, three speed settings, and night, dusk, or bright scenes.
-- Per-setting Random selections and an optional Randomize All setting for each new session.
-- Remote-friendly settings, live preview, and a validated settings provider for host apps.
-- Android DreamService pauses its drawing loop when the dream stops.
-- Original procedural rendering with no bundled videos, third-party images, or runtime dependencies.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Fireworks | Rockets launch into six shell patterns with depth, gravity, drag and cooling embers. | [Configuration](docs/CONFIGURATION.md) |
+| Smoke and reflections | Smoke drifts in the wind and lights up when nearby shells burst. Water reflects the display. | [Scene controls](docs/CONFIGURATION.md) |
+| Display options | Set spark detail, trail length, choreography, backdrop, resolution and frame rate. | [Configuration](docs/CONFIGURATION.md) |
+| Remote controls | Preview the display and save visual choices with the remote or a host settings picker. | [Settings provider](docs/CONFIGURATION.md) |
+| Local rendering | The scene renders continuously on the GPU. Settings stay on the TV. | [Architecture](docs/ARCHITECTURE.md) |
 
 ## Requirements
 
-- Android 6.0 (API 23) or newer with DreamService support.
+- Android 6.0 (API 23) or newer with DreamService and OpenGL ES 2.0 support.
 - Android SDK platform 36 and build-tools 36.0.0 to build from source.
 - ADB for computer-based installation.
 
@@ -71,28 +71,13 @@ The installer downloads the latest signed release from this repository, checks i
 
 Open **Skyburst Nocturne** from the device launcher. The settings apply when the next preview or screensaver session starts.
 
-| Setting | Options | Default |
-| --- | --- | --- |
-| Firework frequency | Quiet, Steady, Festival, Random | Steady |
-| Firework size | Fine, Natural, Grand, Random | Natural |
-| Firework speed | Slow, Natural, Fast, Random | Natural |
-| Star density | Sparse, Balanced, Dense, Packed, Random | Balanced |
-| Color palette | Aurora, Ember, Tropical, Random | Aurora |
-| Scene brightness | Night, Dusk, Bright, Random | Dusk |
-| Randomize all settings | Off, On | Off |
-
-Each random option selects a supported value for that setting at the start of a session. The global option chooses all six values at each start. See [configuration and the settings provider](docs/CONFIGURATION.md) for details.
+Choose the display frequency, shell size, speed, star density, palette and brightness. Additional controls select shell patterns, spark detail, smoke, trails, wind, gravity, backdrop, reflections, glow, choreography, resolution and frame rate. Each choice includes Random. See [configuration and the settings provider](docs/CONFIGURATION.md) for defaults and options.
 
 ## Screenshots
 
-<p align="center">
-    <img src="docs/screenshots/skyburst-nocturne-google-tv-1920.png" alt="Skyburst Nocturne running on a Google TV emulator at 1920 by 1080 with rising firework trails over a low night skyline" width="720">
-</p>
-<p align="center">
-    <img src="docs/screenshots/settings-google-tv-1920.png" alt="Skyburst Nocturne remote-friendly settings on a Google TV emulator at 1920 by 1080" width="720">
-</p>
+[![Skyburst Nocturne 1.1.0 with continuous gold and cyan ember trails above a reflecting lake](art/screenshots/fireworks-1.1.0-google-tv-1920.png)](docs/SCREENSHOTS.md)
 
-Both screenshots were captured from the running app on a Google TV emulator. The scene capture comes from the app preview, which uses the same renderer as the screensaver service. Device details and limitations are recorded in [verification](docs/VERIFICATION.md).
+Captured from the running 1.1.0 preview on Google TV API 34. [See the display and settings](docs/SCREENSHOTS.md) and [verification limits](docs/VERIFICATION.md).
 
 ## Fire TV Toolkit
 
@@ -135,11 +120,14 @@ The build signs a local APK with a project-specific key stored outside the repos
 - [Building from source](docs/BUILDING.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Testing](docs/TESTING.md)
+- [Screenshot gallery](docs/SCREENSHOTS.md)
 - [Device verification](docs/VERIFICATION.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Release process](docs/RELEASING.md)
 
 ## Release notes
+
+- [Version 1.1.0](docs/releases/v1.1.0.md)
 
 - [Version 1.0.0](docs/releases/v1.0.0.md)
 - [Changelog](CHANGELOG.md)

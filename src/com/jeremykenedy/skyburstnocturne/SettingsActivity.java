@@ -35,6 +35,7 @@ public final class SettingsActivity extends Activity {
         content.addView(title);
         Button preview = new Button(this);
         preview.setText(R.string.preview_animation);
+        preview.setFocusableInTouchMode(true);
         preview.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -60,6 +61,10 @@ public final class SettingsActivity extends Activity {
         addChoice(content, "Scene brightness", "brightness",
                 new String[] {"night", "dusk", "bright", "random"},
                 new String[] {"Night", "Dusk", "Bright", "Random"}, "dusk");
+        for (String[] row : FireworksSettings.EXTRA) {
+            addChoice(content, row[1], row[0], (row[3] + "|random").split("\\|"),
+                    (row[4] + "|Random").split("\\|"), row[2]);
+        }
         CheckBox randomize = new CheckBox(this);
         randomize.setText(R.string.randomize_all);
         randomize.setTextSize(18);
@@ -72,6 +77,7 @@ public final class SettingsActivity extends Activity {
         });
         content.addView(randomize);
         setContentView(scroll);
+        if (state == null) preview.requestFocus();
     }
 
     private void addChoice(LinearLayout content, String title, String key, String[] values,
